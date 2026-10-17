@@ -25,7 +25,7 @@ def main():
 
     is_half_fps = False
 
-    is_half_fps_input = bool(input("Use Half FPS {y/n}: ").strip().lower())
+    is_half_fps_input = input("Use Half FPS {y/n}: ").strip().lower()
 
     if is_half_fps_input == "y":
         is_half_fps = True
