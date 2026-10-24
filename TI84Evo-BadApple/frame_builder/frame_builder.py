@@ -15,6 +15,8 @@ def start(user_input: dict):
 
     frame_count = -1
 
+    i = 0
+
     result = ""
 
     while cap.isOpened():
@@ -30,7 +32,31 @@ def start(user_input: dict):
 
         result += build_frame(frame, user_input)
 
+        i += 1
+
+        print(f"{i} Frame{{s}} Built")
+
+    result = compress_result(result)
+
     cap.release()
+
+    save_result_to_output_file(result)
+
+def save_result_to_output_file(result: str):
+    output_dir = Path(__file__).parent / "output"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    file_path = output_dir / "output.txt"
+
+    try:
+        with open(file_path, "w") as f:
+            f.write(result)
+    except Exception as e:
+        print(f"Error When Writing Result To File {file_path} {e}")
+
+        return
+
+    print(f"Result Written To {file_path}")
 
 def build_frame(frame, user_input: dict) -> str:
     frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
@@ -78,6 +104,29 @@ def build_frame(frame, user_input: dict) -> str:
 
     result += "|" # Separates Frames
 
-    print(result)
+    return result
+
+def compress_result(result: str) -> str:
+    frames = result.strip("|").split("|")
+
+    frames.append(" ") # To Reach The First Else On The Last Frame As "previous_frame"
+
+    result = ""
+
+    same_value_iterations = 0
+
+    for i in range(1, len(frames)):
+        frame = frames[i]
+        previous_frame = frames[i - 1]
+
+        if frame == previous_frame:
+            same_value_iterations += 1
+        else:
+            if same_value_iterations > 0:
+                result += f"{previous_frame}*{same_value_iterations}|"
+
+                same_value_iterations = 0
+            else:
+                result += f"{frame}|"
 
     return result
