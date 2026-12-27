@@ -27,9 +27,7 @@ public class KeyboardController
     }
     catch (Exception ex)
     {
-      Console.WriteLine(ex);
-
-      return;
+      throw new Exception($"{ex}");
     }
 
     Thread.Sleep(1500);
@@ -48,6 +46,8 @@ public class KeyboardController
   {
     foreach (var device in surface.Devices)
     {
+      Console.WriteLine($"Detected: {device.DeviceInfo.DeviceName} | Type: {device.DeviceInfo.DeviceType}");
+
       if (device.DeviceInfo.DeviceType == RGBDeviceType.Keyboard)
       {
         return device;
