@@ -46,6 +46,8 @@ This is not limited to animation though; many people have also made their own re
 
 [C# Source Code](./CorsairICUEKeyboard-BadApple)
 
+<img src="CorsairICUEKeyboard-BadApple/preview.png" alt="Corsair Keyboard Preview" width="500">
+
 ### Bad Apple!! but in Gartic Phone
 
 [Python Source Code](./GarticPhone-BadApple)
